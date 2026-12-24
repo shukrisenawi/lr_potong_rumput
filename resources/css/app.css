@@ -11,6 +11,8 @@ i{display:inline-block;width:21px;height:21px;background:currentColor;flex:none}
 header{position:relative;isolation:isolate;background:var(--ink);color:white}
 .scene,header:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2;opacity:0;transition:opacity .65s}
 .shown{opacity:1}
+.scene.machine{object-position:94% 50%}
+@media(min-width:641px) and (max-width:1000px){.scene.machine{object-position:80% 50%}}
 header:after{content:"";z-index:-1;opacity:1;background:linear-gradient(90deg,#07190cee,transparent 85%),linear-gradient(#08190bb8,transparent 42%,#091d0a22 70%,#08190b99)}
 nav,.actions,.controls,#links,.logo,.pill,.controls button{display:flex;align-items:center}
 nav{height:80px;justify-content:space-between;border-bottom:1px solid #ffffff40;position:relative}
@@ -71,7 +73,8 @@ form button{justify-self:start}
     nav .pill{padding:10px 13px;font-size:12px;gap:4px}
     nav i{width:16px;height:16px}
     .menu i{width:24px;height:24px}
-    .intro{padding:66px 0 150px}
+    .intro{padding:48px 0 208px}
+    .scene.machine{object-position:50% 70%}
     .scene{object-position:67% center}
     header:after{background:linear-gradient(150deg,#07190bed,#07190b94 56%,#07190b25 76%,#07190bba)}
     h1{font-size:11.1vw;margin:16px 0 20px}

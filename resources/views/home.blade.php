@@ -3,12 +3,15 @@
 @php
     $phone = $settings->phone ?: '60195168839';
     $contact = "https://wa.me/$phone?text=".rawurlencode('Salam, saya nak sebut harga potong rumput.');
-    $photos = ['mow'=>0,'trim'=>4,'clear'=>2];
+    $photos = ['mow'=>'fs250-service.webp','trim'=>'lawn4.jpg','clear'=>'lawn2.jpg'];
 @endphp
 <header id="utama">
-    @foreach([3,4,2] as $id)
-        <img class="scene {{ $loop->first?'shown':'' }}" src="{{ asset("lawn$id.jpg") }}" alt="" fetchpriority="{{ $loop->first?'high':'low' }}">
-    @endforeach
+    <picture>
+        <source media="(max-width:640px)" srcset="{{ asset('fs250-mobile.webp') }}">
+        <img class="scene machine shown" src="{{ asset('fs250.webp') }}" alt="Mesin potong rumput STIHL FS 250" fetchpriority="high">
+    </picture>
+    <img class="scene" src="{{ asset('lawn4.jpg') }}" alt="" fetchpriority="low">
+    <img class="scene" src="{{ asset('lawn2.jpg') }}" alt="" fetchpriority="low">
     <div class="wrap">
         <nav>
             <a class="logo" href="#utama"><i data-icon="plant-2"></i>Laman<span>Rapi</span></a>
@@ -23,7 +26,7 @@
         <div class="intro">
             <div class="tag">Servis Potong Rumput</div>
             <h1>Rumput Pendek,<br><span>Laman Cantik.</span></h1>
-            <p>Kami potong rumput, kemaskan tepi dan bersihkan laman rumah atau premis anda.</p>
+            <p>Kami gunakan STIHL FS 250 untuk memotong rumput dan mengemaskan tepi laman rumah atau premis anda.</p>
             <div class="actions">
                 <a class="pill desktop-chat" href="{{ $contact }}"><i data-icon="brand-whatsapp"></i>WhatsApp Kami</a>
                 <a class="pill outline" href="{{ $works->count()?'#galeri':'#servis' }}">{{ $works->count()?'Lihat Hasil Kerja':'Lihat Servis' }} <i data-icon="arrow-right"></i></a>
@@ -43,7 +46,7 @@
         <div class="tiles">
             @foreach($services as $key=>$name)
                 <a class="service" href="{{ $contact }}">
-                    <img src="{{ asset('lawn'.$photos[$key].'.jpg') }}" alt="" loading="lazy">
+                    <img src="{{ asset($photos[$key]) }}" alt="" loading="lazy">
                     <div><h3>{{ $name }}</h3>Mulai <strong>RM{{ $settings->$key }}</strong><i data-icon="arrow-up-right"></i></div>
                 </a>
             @endforeach

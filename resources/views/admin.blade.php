@@ -50,7 +50,7 @@
                 @endforeach
             @endif
         @else
-            <div class="studio-cover" style="--cover:url('{{ asset('lawn0.jpg') }}')">
+            <div class="studio-cover" style="--cover:url('{{ asset('lawn2.jpg') }}')">
                 <h2>Portfolio kerja</h2>
                 <p>Kongsi hasil kerja anda dengan pelanggan.</p>
                 <a class="pill" href="{{ route('login',['new'=>1]) }}"><i data-icon="plus"></i>Tambah Projek</a>
