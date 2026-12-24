@@ -12,6 +12,15 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_mobile_whatsapp_requires_a_configured_number(): void
+    {
+        $this->get('/')->assertDontSee('mobile-chat')->assertSee('Hantar Permintaan');
+        $this->actingAs(User::factory()->create())
+            ->post('/admin/settings', ['phone' => '+60123456789', 'mow' => 50, 'trim' => 30, 'clear' => 80])
+            ->assertSessionHasNoErrors();
+        $this->get('/')->assertSeeInOrder(['mobile-chat', 'https://wa.me/60123456789?text=', 'WhatsApp Kami']);
+    }
+
     public function test_admin_controls_prices_and_gallery(): void
     {
         Storage::fake('local');

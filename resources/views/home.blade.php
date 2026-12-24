@@ -17,7 +17,7 @@
                 @if($works->count())<a href="#galeri">Hasil Kerja</a>@endif
                 <a href="#soalan">Soalan Lazim</a>
             </div>
-            <a class="pill" href="#hubungi">Hubungi Kami <i data-icon="arrow-up-right"></i></a>
+            <a class="pill" href="{{ $contact }}">Hubungi Kami <i data-icon="arrow-up-right"></i></a>
             <button class="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i data-icon="menu-2"></i></button>
         </nav>
         <div class="intro">
@@ -25,7 +25,7 @@
             <h1>Rumput Pendek,<br><span>Laman Cantik.</span></h1>
             <p>Kami potong rumput, kemaskan tepi dan bersihkan laman rumah atau premis anda.</p>
             <div class="actions">
-                <a class="pill" href="{{ $contact }}"><i data-icon="{{ $phone?'brand-whatsapp':'arrow-up-right' }}"></i>{{ $phone?'WhatsApp Kami':'Minta Sebut Harga' }}</a>
+                <a class="pill {{ $phone ? 'desktop-chat' : '' }}" href="{{ $contact }}"><i data-icon="{{ $phone?'brand-whatsapp':'arrow-up-right' }}"></i>{{ $phone?'WhatsApp Kami':'Minta Sebut Harga' }}</a>
                 <a class="pill outline" href="{{ $works->count()?'#galeri':'#servis' }}">{{ $works->count()?'Lihat Hasil Kerja':'Lihat Servis' }} <i data-icon="arrow-right"></i></a>
             </div>
         </div>
@@ -42,7 +42,7 @@
         <h2>Servis & Harga</h2>
         <div class="tiles">
             @foreach($services as $key=>$name)
-                <a class="service" href="#hubungi">
+                <a class="service" href="{{ $contact }}">
                     <img src="{{ asset('lawn'.$photos[$key].'.jpg') }}" alt="" loading="lazy">
                     <div><h3>{{ $name }}</h3>Mulai <strong>RM{{ $settings->$key }}</strong><i data-icon="arrow-up-right"></i></div>
                 </a>
@@ -61,7 +61,7 @@
     <section id="hubungi">
         <h2>Hubungi Kami</h2>
         @if($phone)
-            <div class="actions"><a class="pill" href="{{ $contact }}"><i data-icon="brand-whatsapp"></i>WhatsApp Kami</a>
+            <div class="actions"><a class="pill desktop-chat" href="{{ $contact }}"><i data-icon="brand-whatsapp"></i>WhatsApp Kami</a>
             <a href="tel:+{{ $phone }}">+{{ $phone }}</a></div>
         @else
             <p>Masukkan kawasan dan nombor telefon untuk kami hubungi anda dengan anggaran harga.</p>
@@ -78,4 +78,9 @@
         @endif
     </section>
 </main>
+@if($phone)
+    <div class="mobile-chat">
+        <a class="pill" href="{{ $contact }}"><i data-icon="brand-whatsapp"></i>WhatsApp Kami</a>
+    </div>
+@endif
 @endsection
