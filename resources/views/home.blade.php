@@ -1,8 +1,8 @@
 @extends('layout')
 @section('content')
 @php
-    $phone = $settings->phone;
-    $contact = $phone ? "https://wa.me/$phone?text=".rawurlencode('Salam, saya nak sebut harga potong rumput.') : '#hubungi';
+    $phone = $settings->phone ?: '60195168839';
+    $contact = "https://wa.me/$phone?text=".rawurlencode('Salam, saya nak sebut harga potong rumput.');
     $photos = ['mow'=>0,'trim'=>4,'clear'=>2];
 @endphp
 <header id="utama">
@@ -25,7 +25,7 @@
             <h1>Rumput Pendek,<br><span>Laman Cantik.</span></h1>
             <p>Kami potong rumput, kemaskan tepi dan bersihkan laman rumah atau premis anda.</p>
             <div class="actions">
-                <a class="pill {{ $phone ? 'desktop-chat' : '' }}" href="{{ $contact }}"><i data-icon="{{ $phone?'brand-whatsapp':'arrow-up-right' }}"></i>{{ $phone?'WhatsApp Kami':'Minta Sebut Harga' }}</a>
+                <a class="pill desktop-chat" href="{{ $contact }}"><i data-icon="brand-whatsapp"></i>WhatsApp Kami</a>
                 <a class="pill outline" href="{{ $works->count()?'#galeri':'#servis' }}">{{ $works->count()?'Lihat Hasil Kerja':'Lihat Servis' }} <i data-icon="arrow-right"></i></a>
             </div>
         </div>
@@ -60,27 +60,10 @@
     </section>
     <section id="hubungi">
         <h2>Hubungi Kami</h2>
-        @if($phone)
-            <div class="actions"><a class="pill desktop-chat" href="{{ $contact }}"><i data-icon="brand-whatsapp"></i>WhatsApp Kami</a>
-            <a href="tel:+{{ $phone }}">+{{ $phone }}</a></div>
-        @else
-            <p>Masukkan kawasan dan nombor telefon untuk kami hubungi anda dengan anggaran harga.</p>
-            @if(session('ok'))<p role="status">{{ session('ok') }}</p>
-            @else
-                <form method="post" action="{{ route('enquire') }}">@csrf
-                    <label>Kawasan<input class="form-control" name="area" required maxlength="150" value="{{ old('area') }}"></label>
-                    <label>No. telefon<input class="form-control" type="tel" name="phone" required placeholder="01XXXXXXXX" value="{{ old('phone') }}"></label>
-                    <button class="pill">Hantar Permintaan</button>
-                    <div role="alert">{{ $errors->first() }}</div>
-                </form>
-            @endif
-            @if(session('ok') || $errors->any())<script>location.hash='hubungi'</script>@endif
-        @endif
+        <a class="pill" href="{{ $contact }}"><i data-icon="brand-whatsapp"></i>WhatsApp {{ substr($phone,1,3) }}-{{ substr($phone,4) }}</a>
     </section>
 </main>
-@if($phone)
     <div class="mobile-chat">
         <a class="pill" href="{{ $contact }}"><i data-icon="brand-whatsapp"></i>WhatsApp Kami</a>
     </div>
-@endif
 @endsection

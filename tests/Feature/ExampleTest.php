@@ -12,9 +12,10 @@ class ExampleTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_mobile_whatsapp_requires_a_configured_number(): void
+    public function test_whatsapp_uses_an_editable_default_without_an_enquiry_form(): void
     {
-        $this->get('/')->assertDontSee('mobile-chat')->assertSee('Hantar Permintaan');
+        $this->get('/')->assertSee('mobile-chat')->assertSee('wa.me/60195168839')->assertDontSee('<form', false);
+        $this->post('/harga')->assertNotFound();
         $this->actingAs(User::factory()->create())
             ->post('/admin/settings', ['phone' => '+60123456789', 'mow' => 50, 'trim' => 30, 'clear' => 80])
             ->assertSessionHasNoErrors();
