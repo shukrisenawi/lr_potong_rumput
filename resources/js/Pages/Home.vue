@@ -8,7 +8,7 @@ import YouTubeVideo from '../Components/YouTubeVideo.vue';
 const props=defineProps({settings:Object,services:Array,portfolios:Array,videos:Array,areas:Array,testimonials:Array});
 const form=useForm({name:'',location:'',service:'',size:'Tidak pasti',date:'',source:'form'});
 const icons=[House,Scissors,Trees,Sprout,CalendarDays];
-const serviceImages=['/fs250-service.webp','/lawn4.jpg','/lawn2.jpg'];
+function serviceImage(service){return service.image_url || (/bersih|semak|lalang/i.test(service.title)?'/lawn2.jpg':'/fs250-service.webp');}
 function selectService(title){form.service=title; document.getElementById('hubungi').scrollIntoView({behavior:'smooth'});}
 function submit(){form.post('/whatsapp',{preserveScroll:true});}
 function thumb(p){return p.after_url || p.before_url || p.gallery.find(x=>!x.is_video)?.url;}
@@ -34,7 +34,7 @@ const page=usePage();
   <div class="section-heading"><div><p class="eyebrow">Perkhidmatan</p><h2>Kerja apa yang anda perlukan?</h2></div><p>Pilih servis dan dapatkan anggaran mengikut lokasi serta keadaan kawasan.</p></div>
   <div v-if="services.length" class="service-grid">
     <article class="service-card" v-for="(s,i) in services" :key="s.id">
-      <img v-if="i<3" :src="serviceImages[i]" alt="" loading="lazy" class="service-photo">
+      <img :src="serviceImage(s)" :alt="s.title" loading="lazy" class="service-photo">
       <div class="service-content"><span class="service-icon"><component :is="icons[i%icons.length]" :size="22"/></span><h3>{{s.title}}</h3><p>{{s.description}}</p><strong v-if="s.starting_price" class="price">Dari RM{{s.starting_price}}</strong><button class="text-link" @click="selectService(s.title)">Minta sebut harga <ArrowRight :size="17"/></button></div>
     </article>
   </div><p v-else class="empty">Senarai servis akan dikemas kini.</p>
