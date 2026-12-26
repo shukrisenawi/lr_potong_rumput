@@ -1,22 +1,26 @@
 <?php
-
-use App\Http\Controllers\LawnController;
-use App\Http\Controllers\PortfolioController;
 use Illuminate\Support\Facades\Route;
-
-Route::controller(LawnController::class)->group(function (): void {
-    Route::get('/', 'home')->name('home');
-    Route::get('/media/{id}', 'media')->whereNumber('id')->name('media');
-    Route::get('/admin', 'admin')->name('login');
-    Route::post('/admin', 'login')->middleware('throttle:5,1');
-    Route::middleware('auth')->prefix('admin')->group(function (): void {
-        Route::post('/settings', 'save')->name('save');
-        Route::delete('/enquiries/{id}', 'dismiss')->name('dismiss');
-        Route::post('/logout', 'logout')->name('logout');
+use App\Http\Controllers\{PublicController,AdminController,AuthController};
+Route::get('/', [PublicController::class,'home'])->name('home');
+Route::get('/portfolio-media/{id}', [PublicController::class,'media'])->whereNumber('id')->name('portfolio.media');
+Route::get('/portfolio/{slug}', [PublicController::class,'portfolio'])->name('portfolio.show');
+Route::post('/whatsapp', [PublicController::class,'whatsapp'])->middleware('throttle:20,1')->name('whatsapp');
+Route::get('/sitemap.xml',[PublicController::class,'sitemap']);
+Route::get('/robots.txt', [PublicController::class,'robots']);
+Route::prefix('admin')->group(function(){
+    Route::middleware('guest')->group(function(){
+        Route::get('/login',[AuthController::class,'show'])->name('login');
+        Route::post('/login',[AuthController::class,'login'])->middleware('throttle:5,1');
     });
-});
-
-Route::middleware('auth')->prefix('admin')->controller(PortfolioController::class)->group(function (): void {
-    Route::post('/upload/{id?}', 'save')->whereNumber('id')->name('upload');
-    Route::delete('/works/{id}', 'remove')->whereNumber('id')->name('remove');
+    Route::middleware('auth')->group(function(){
+        Route::post('/logout',[AuthController::class,'logout']);
+        Route::get('/',[AdminController::class,'dashboard'])->name('admin.dashboard');
+        Route::get('/settings',[AdminController::class,'settings']);
+        Route::post('/settings',[AdminController::class,'saveSettings']);
+        Route::get('/{resource}',[AdminController::class,'index'])->whereIn('resource',['services','portfolios','videos','areas','testimonials']);
+        Route::post('/{resource}',[AdminController::class,'store'])->whereIn('resource',['services','portfolios','videos','areas','testimonials']);
+        Route::post('/{resource}/{id}',[AdminController::class,'update'])->whereIn('resource',['services','portfolios','videos','areas','testimonials'])->whereNumber('id');
+        Route::delete('/{resource}/{id}',[AdminController::class,'destroy'])->whereIn('resource',['services','portfolios','videos','areas','testimonials'])->whereNumber('id');
+        Route::delete('/portfolio-images/{id}',[AdminController::class,'destroyImage'])->whereNumber('id');
+    });
 });
